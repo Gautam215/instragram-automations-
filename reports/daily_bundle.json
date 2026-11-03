@@ -1,0 +1,440 @@
+{
+  "victor_daily": {
+    "department": "Victor \u2014 Social Media Growth",
+    "brand": "Discover Your Local. Support Your Local.",
+    "trend_report": {
+      "formats": [
+        "short storytelling Reels (30-45s)",
+        "before/after maker process",
+        "local market walkthrough"
+      ],
+      "note": "Live trend data requires Instagram Insights connection. Until then these are editorial starting points, not measured trends."
+    },
+    "discovery": {
+      "verified_count": 1,
+      "unverified_rejected": 1
+    },
+    "reels": [
+      {
+        "id": "reel-1",
+        "title": "SAMPLE ONLY \u2014 Handwoven basket (demo placeholder)",
+        "qc_passed": true,
+        "approval": "approved",
+        "published": true
+      }
+    ],
+    "calendar": [
+      {
+        "day": "Mon",
+        "slot": "evening",
+        "format": "Reel",
+        "product": "SAMPLE ONLY \u2014 Handwoven basket (demo placeholder)"
+      }
+    ],
+    "publishing": [
+      {
+        "asset": "reel-1",
+        "status": "scheduled_simulated",
+        "mode": "simulated_schedule_only"
+      }
+    ],
+    "analytics": {
+      "followers_today": null,
+      "target_per_day": 300,
+      "note": "Target is 300/day, NOT a guarantee. Real numbers only after Instagram Insights is connected; this demo reports null, not fake growth."
+    },
+    "next_day": "Feature next verified products; re-run QC on any revised assets; do not repeat rejected hooks."
+  },
+  "sara_conflict": {
+    "topic": "Publish Reel A (maker story) vs Reel B (market walkthrough)",
+    "steps": "1-9 completed",
+    "scored_options": [
+      {
+        "id": "reel-A",
+        "proposer": "victor.manager",
+        "summary": "Maker story Reel",
+        "scores": {
+          "alignment_with_homecard_objectives": 4,
+          "technical_feasibility": 4,
+          "customer_impact": 4,
+          "security_and_privacy": 4,
+          "cost_and_resources": 4,
+          "long_term_sustainability": 4,
+          "supporting_evidence": 4,
+          "potential_risks": 4
+        },
+        "risk_penalty": 0,
+        "evidence": "Past storytelling Reels held attention in internal notes.",
+        "score": 4.0
+      },
+      {
+        "id": "reel-B",
+        "proposer": "victor.strategy",
+        "summary": "Market walkthrough Reel",
+        "scores": {
+          "alignment_with_homecard_objectives": 3,
+          "technical_feasibility": 3,
+          "customer_impact": 3,
+          "security_and_privacy": 3,
+          "cost_and_resources": 3,
+          "long_term_sustainability": 3,
+          "supporting_evidence": 3,
+          "potential_risks": 3
+        },
+        "risk_penalty": 0,
+        "evidence": "No performance data supplied for this format yet.",
+        "score": 3.0
+      },
+      {
+        "id": "hybrid",
+        "proposer": "sara.alts",
+        "summary": "Combine: Maker story Reel + test Market walkthrough Reel as the follow-up post.",
+        "scores": {
+          "alignment_with_homecard_objectives": 3,
+          "technical_feasibility": 3,
+          "customer_impact": 3,
+          "security_and_privacy": 3,
+          "cost_and_resources": 3,
+          "long_term_sustainability": 3,
+          "supporting_evidence": 3,
+          "potential_risks": 3
+        },
+        "risk_penalty": 0,
+        "evidence": "Combination preserves both audiences; test decides the winner with real data.",
+        "score": 3.0
+      }
+    ],
+    "objections": [
+      {
+        "by": "victor.qc",
+        "kind": "quality",
+        "detail": "Reel B script repeats last week's hook.",
+        "resolved": false
+      }
+    ],
+    "decision": {
+      "status": "consensus_with_unresolved_objections_noted",
+      "selected": "reel-A",
+      "score": 4.0,
+      "unresolved_objections": [
+        {
+          "by": "victor.qc",
+          "kind": "quality",
+          "detail": "Reel B script repeats last week's hook.",
+          "resolved": false
+        }
+      ]
+    },
+    "review": {
+      "approved": true,
+      "note": "Decision follows HomeCard policy and all veto objections resolved."
+    },
+    "implementation": {
+      "action": "sent_to_department_manager",
+      "selected": "reel-A"
+    }
+  },
+  "sara_veto_test": {
+    "status": "blocked_by_veto",
+    "selected": null,
+    "reason": "Unresolved privacy objection by sara.review: Sharing private numbers without consent.. Majority cannot override it."
+  },
+  "carlo": [
+    {
+      "customer": "demo_customer_1",
+      "intent": "product_info",
+      "draft": "Hey! Thanks for checking out HomeCard. We're building a space to discover amazing products from local sellers and small businesses. Is there a particular type of product you're looking for? I'd love to help you find something interesting!",
+      "review": "approved",
+      "review_notes": [
+        "Natural, personal, accurate, no invented promise."
+      ],
+      "sent": {
+        "sent": true,
+        "mode": "simulated_only",
+        "text": "Hey! Thanks for checking out HomeCard. We're building a space to discover amazing products from local sellers and small businesses. Is there a particular type of product you're looking for? I'd love to help you find something interesting!"
+      },
+      "rule": "Generator never sends directly. Only APPROVED messages proceed."
+    },
+    {
+      "customer": "demo_customer_2",
+      "intent": "complaint",
+      "draft": "I'm really sorry you're facing this \u2014 thank you for telling us. Let me pass this to our support team right away so a real person can look into it properly.",
+      "review": "human_approval_required",
+      "review_notes": [
+        "Sensitive topic: route to human support, do not promise a solution."
+      ],
+      "sent": null,
+      "rule": "Generator never sends directly. Only APPROVED messages proceed."
+    }
+  ],
+  "duplicate_guard": [
+    {
+      "status": "allocated",
+      "task_id": "599b9d47",
+      "to": "victor.manager"
+    },
+    {
+      "status": "duplicate_blocked",
+      "existing_task": "599b9d47"
+    }
+  ],
+  "performance": {
+    "victor.manager": {
+      "agent": "Victor \u2014 Social Media Manager",
+      "department": "victor",
+      "total": 2,
+      "done": 1,
+      "pending": 1,
+      "revision": 0
+    },
+    "victor.research": {
+      "agent": "Market Research Bot",
+      "department": "victor",
+      "total": 1,
+      "done": 1,
+      "pending": 0,
+      "revision": 0
+    },
+    "victor.discovery": {
+      "agent": "Local Product Discovery Bot",
+      "department": "victor",
+      "total": 1,
+      "done": 1,
+      "pending": 0,
+      "revision": 0
+    },
+    "victor.strategy": {
+      "agent": "Content Strategy Bot",
+      "department": "victor",
+      "total": 1,
+      "done": 1,
+      "pending": 0,
+      "revision": 0
+    },
+    "victor.reels": {
+      "agent": "Reels Creation Bot",
+      "department": "victor",
+      "total": 1,
+      "done": 1,
+      "pending": 0,
+      "revision": 0
+    },
+    "victor.caption": {
+      "agent": "Caption & Hashtag Bot",
+      "department": "victor",
+      "total": 1,
+      "done": 1,
+      "pending": 0,
+      "revision": 0
+    },
+    "victor.design": {
+      "agent": "Creative Design Bot",
+      "department": "victor",
+      "total": 1,
+      "done": 1,
+      "pending": 0,
+      "revision": 0
+    },
+    "victor.publish": {
+      "agent": "Publishing Bot",
+      "department": "victor",
+      "total": 0,
+      "done": 0,
+      "pending": 0,
+      "revision": 0
+    },
+    "victor.engage": {
+      "agent": "Audience Engagement Bot",
+      "department": "victor",
+      "total": 1,
+      "done": 1,
+      "pending": 0,
+      "revision": 0
+    },
+    "victor.analytics": {
+      "agent": "Analytics Bot",
+      "department": "victor",
+      "total": 1,
+      "done": 1,
+      "pending": 0,
+      "revision": 0
+    },
+    "victor.qc": {
+      "agent": "Quality Control Bot",
+      "department": "victor",
+      "total": 0,
+      "done": 0,
+      "pending": 0,
+      "revision": 0
+    },
+    "sara.orchestrator": {
+      "agent": "Sara \u2014 Chief AI Orchestrator",
+      "department": "sara",
+      "total": 2,
+      "done": 2,
+      "pending": 0,
+      "revision": 0
+    },
+    "sara.alloc": {
+      "agent": "Task Allocation Bot",
+      "department": "sara",
+      "total": 0,
+      "done": 0,
+      "pending": 0,
+      "revision": 0
+    },
+    "sara.comm": {
+      "agent": "Inter-Agent Communication Bot",
+      "department": "sara",
+      "total": 0,
+      "done": 0,
+      "pending": 0,
+      "revision": 0
+    },
+    "sara.detect": {
+      "agent": "Conflict Detection Bot",
+      "department": "sara",
+      "total": 4,
+      "done": 4,
+      "pending": 0,
+      "revision": 0
+    },
+    "sara.debate": {
+      "agent": "Discussion & Debate Bot",
+      "department": "sara",
+      "total": 2,
+      "done": 2,
+      "pending": 0,
+      "revision": 0
+    },
+    "sara.alts": {
+      "agent": "Alternative Solution Bot",
+      "department": "sara",
+      "total": 2,
+      "done": 2,
+      "pending": 0,
+      "revision": 0
+    },
+    "sara.consensus": {
+      "agent": "Consensus & Decision Bot",
+      "department": "sara",
+      "total": 4,
+      "done": 4,
+      "pending": 0,
+      "revision": 0
+    },
+    "sara.review": {
+      "agent": "Decision Review Bot",
+      "department": "sara",
+      "total": 2,
+      "done": 2,
+      "pending": 0,
+      "revision": 0
+    },
+    "sara.perf": {
+      "agent": "Performance Monitoring Bot",
+      "department": "sara",
+      "total": 0,
+      "done": 0,
+      "pending": 0,
+      "revision": 0
+    },
+    "sara.audit": {
+      "agent": "Audit & Documentation Bot",
+      "department": "sara",
+      "total": 2,
+      "done": 2,
+      "pending": 0,
+      "revision": 0
+    },
+    "carlo.manager": {
+      "agent": "Carlo \u2014 Customer Communication Manager",
+      "department": "carlo",
+      "total": 0,
+      "done": 0,
+      "pending": 0,
+      "revision": 0
+    },
+    "carlo.research": {
+      "agent": "Communication Research & Training Bot",
+      "department": "carlo",
+      "total": 0,
+      "done": 0,
+      "pending": 0,
+      "revision": 0
+    },
+    "carlo.monitor": {
+      "agent": "Message Monitoring Bot",
+      "department": "carlo",
+      "total": 2,
+      "done": 2,
+      "pending": 0,
+      "revision": 0
+    },
+    "carlo.understand": {
+      "agent": "Customer Understanding Bot",
+      "department": "carlo",
+      "total": 2,
+      "done": 2,
+      "pending": 0,
+      "revision": 0
+    },
+    "carlo.personalize": {
+      "agent": "Customer Personalization Bot",
+      "department": "carlo",
+      "total": 2,
+      "done": 2,
+      "pending": 0,
+      "revision": 0
+    },
+    "carlo.generate": {
+      "agent": "Response Generation Bot",
+      "department": "carlo",
+      "total": 4,
+      "done": 4,
+      "pending": 0,
+      "revision": 0
+    },
+    "carlo.review": {
+      "agent": "Human-Touch Review Bot",
+      "department": "carlo",
+      "total": 2,
+      "done": 2,
+      "pending": 0,
+      "revision": 0
+    },
+    "carlo.revise": {
+      "agent": "Response Revision Bot",
+      "department": "carlo",
+      "total": 0,
+      "done": 0,
+      "pending": 0,
+      "revision": 0
+    },
+    "carlo.escalate": {
+      "agent": "Complaint & Escalation Bot",
+      "department": "carlo",
+      "total": 1,
+      "done": 1,
+      "pending": 0,
+      "revision": 0
+    },
+    "carlo.sentiment": {
+      "agent": "Feedback & Sentiment Bot",
+      "department": "carlo",
+      "total": 0,
+      "done": 0,
+      "pending": 0,
+      "revision": 0
+    },
+    "carlo.audit": {
+      "agent": "Conversation Quality Audit Bot",
+      "department": "carlo",
+      "total": 2,
+      "done": 2,
+      "pending": 0,
+      "revision": 0
+    }
+  },
+  "agents_total": 32
+}

@@ -1,0 +1,735 @@
+{
+  "anna_dashboard": {
+    "controller": "anna-reopen",
+    "total_agents": 56,
+    "total_instances": 168,
+    "by_status": {
+      "active": 55,
+      "standby": 107,
+      "failed": 3,
+      "critical_failure": 3
+    },
+    "healthy_primary": 53,
+    "active_backup1": 1,
+    "active_backup2": 1,
+    "failed": 3,
+    "recovering": 0,
+    "tasks": {
+      "queued": 2,
+      "running": 1
+    },
+    "open_alerts": 4,
+    "incidents": 4
+  },
+  "ministry_dashboard": {
+    "controller": "ministry",
+    "total_agents": 56,
+    "total_instances": 165,
+    "by_status": {
+      "active": 53,
+      "standby": 105,
+      "failed": 4,
+      "critical_failure": 3
+    },
+    "healthy_primary": 52,
+    "active_backup1": 0,
+    "active_backup2": 1,
+    "failed": 4,
+    "recovering": 0,
+    "tasks": {
+      "running": 1
+    },
+    "open_alerts": 3,
+    "incidents": 4
+  },
+  "tests": [
+    {
+      "test": "M4-01 primary crash -> backup1",
+      "expected": "failed_over",
+      "actual": "failed_over",
+      "passed": true,
+      "recovery_time_s": 0.077,
+      "task_loss": false,
+      "duplicate_execution": false,
+      "data_integrity": true,
+      "final_status": "PASS"
+    },
+    {
+      "test": "M4-02 API timeout -> uncertain, not blindly retried as done",
+      "expected": [
+        "uncertain",
+        "succeeded"
+      ],
+      "actual": [
+        "uncertain",
+        "succeeded"
+      ],
+      "passed": true,
+      "recovery_time_s": 0.151,
+      "task_loss": false,
+      "duplicate_execution": false,
+      "data_integrity": true,
+      "final_status": "PASS"
+    },
+    {
+      "test": "M4-04/05 backup1 failure -> backup2 activation",
+      "expected": "VICTOR_REELS_BACKUP_2",
+      "actual": "VICTOR_REELS_BACKUP_2",
+      "passed": true,
+      "recovery_time_s": 0.072,
+      "task_loss": false,
+      "duplicate_execution": false,
+      "data_integrity": true,
+      "final_status": "PASS"
+    },
+    {
+      "test": "M4-06/07/08 revival while backup2 active + safe failback",
+      "expected": [
+        "active",
+        "failed_back"
+      ],
+      "actual": [
+        "active",
+        "failed_back"
+      ],
+      "passed": true,
+      "recovery_time_s": 0.077,
+      "task_loss": false,
+      "duplicate_execution": false,
+      "data_integrity": true,
+      "final_status": "PASS"
+    },
+    {
+      "test": "M4-09 primary failure during failback -> backup stays active",
+      "expected": [
+        "not_ready",
+        "active"
+      ],
+      "actual": [
+        "not_ready",
+        "active"
+      ],
+      "passed": true,
+      "recovery_time_s": 0.076,
+      "task_loss": false,
+      "duplicate_execution": false,
+      "data_integrity": true,
+      "final_status": "PASS"
+    },
+    {
+      "test": "M4-10 all three fail -> critical, task queued not done",
+      "expected": [
+        "critical_failure",
+        "queued"
+      ],
+      "actual": [
+        "critical_failure",
+        "queued"
+      ],
+      "passed": true,
+      "recovery_time_s": 0.083,
+      "task_loss": false,
+      "duplicate_execution": false,
+      "data_integrity": true,
+      "final_status": "PASS"
+    },
+    {
+      "test": "M4-11 DB reopen -> task + checkpoint survive",
+      "expected": [
+        "queued",
+        1
+      ],
+      "actual": [
+        "queued",
+        1
+      ],
+      "passed": true,
+      "recovery_time_s": 0.222,
+      "task_loss": false,
+      "duplicate_execution": false,
+      "data_integrity": true,
+      "final_status": "PASS"
+    },
+    {
+      "test": "M4-12/13/14 stale worker blocked, checkpoint task resumed, external idempotent",
+      "expected": [
+        true,
+        true,
+        "already_done",
+        {
+          "ok": 1
+        }
+      ],
+      "actual": [
+        true,
+        true,
+        "already_done",
+        {
+          "ok": 1
+        }
+      ],
+      "passed": true,
+      "recovery_time_s": 0.617,
+      "task_loss": false,
+      "duplicate_execution": false,
+      "data_integrity": true,
+      "final_status": "PASS"
+    },
+    {
+      "test": "M4-15 external timeout -> uncertain, not marked done",
+      "expected": "uncertain",
+      "actual": "uncertain",
+      "passed": true,
+      "recovery_time_s": 0.083,
+      "task_loss": false,
+      "duplicate_execution": false,
+      "data_integrity": true,
+      "final_status": "PASS"
+    },
+    {
+      "test": "M4-16 backup permission mismatch detected",
+      "expected": [
+        "VICTOR_REELS_BACKUP_1"
+      ],
+      "actual": [
+        "VICTOR_REELS_BACKUP_1"
+      ],
+      "passed": true,
+      "recovery_time_s": 0.0,
+      "task_loss": false,
+      "duplicate_execution": false,
+      "data_integrity": true,
+      "final_status": "PASS"
+    },
+    {
+      "test": "M4-17 Anna controller down -> Ministry still audits (independent)",
+      "expected": "VERIFIED",
+      "actual": "VERIFIED",
+      "passed": true,
+      "recovery_time_s": 0.0,
+      "task_loss": false,
+      "duplicate_execution": false,
+      "data_integrity": true,
+      "final_status": "PASS"
+    },
+    {
+      "test": "M4-18 new agent gets exactly 3 instances",
+      "expected": 3,
+      "actual": 3,
+      "passed": true,
+      "recovery_time_s": 0.0,
+      "task_loss": false,
+      "duplicate_execution": false,
+      "data_integrity": true,
+      "final_status": "PASS"
+    },
+    {
+      "test": "M5-01..05 ministry failover, backup2, revival, failback",
+      "expected": [
+        true,
+        true,
+        "failed_back"
+      ],
+      "actual": [
+        true,
+        true,
+        "failed_back"
+      ],
+      "passed": true,
+      "recovery_time_s": 0.247,
+      "task_loss": false,
+      "duplicate_execution": false,
+      "data_integrity": true,
+      "final_status": "PASS"
+    },
+    {
+      "test": "M5-06 audit hash chain verifies",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "recovery_time_s": 0.001,
+      "task_loss": false,
+      "duplicate_execution": false,
+      "data_integrity": true,
+      "final_status": "PASS"
+    },
+    {
+      "test": "M5-07 tampered audit evidence detected (chain breaks)",
+      "expected": false,
+      "actual": false,
+      "passed": true,
+      "recovery_time_s": 0.002,
+      "task_loss": false,
+      "duplicate_execution": false,
+      "data_integrity": true,
+      "final_status": "PASS"
+    },
+    {
+      "test": "M5-08/09/10 false Module 4 report -> FAILED, not trusted",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "passed": true,
+      "recovery_time_s": 0.0,
+      "task_loss": false,
+      "duplicate_execution": false,
+      "data_integrity": true,
+      "final_status": "PASS"
+    },
+    {
+      "test": "M5-11 backup not running -> audit does not say VERIFIED",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "recovery_time_s": 0.0,
+      "task_loss": false,
+      "duplicate_execution": false,
+      "data_integrity": true,
+      "final_status": "PASS"
+    },
+    {
+      "test": "M5-12/13 task without checkpoint resumes queued, seq 0 noted",
+      "expected": [
+        true,
+        0
+      ],
+      "actual": [
+        true,
+        0
+      ],
+      "passed": true,
+      "recovery_time_s": 0.257,
+      "task_loss": false,
+      "duplicate_execution": false,
+      "data_integrity": true,
+      "final_status": "PASS"
+    },
+    {
+      "test": "M5-14 unauthorised permission change -> CRITICAL",
+      "expected": "CRITICAL",
+      "actual": "CRITICAL",
+      "passed": true,
+      "recovery_time_s": 0.0,
+      "task_loss": false,
+      "duplicate_execution": false,
+      "data_integrity": true,
+      "final_status": "PASS"
+    },
+    {
+      "test": "M5-15 agent without backups -> INSUFFICIENT_EVIDENCE, never VERIFIED",
+      "expected": "INSUFFICIENT_EVIDENCE",
+      "actual": "INSUFFICIENT_EVIDENCE",
+      "passed": true,
+      "recovery_time_s": 0.0,
+      "task_loss": false,
+      "duplicate_execution": false,
+      "data_integrity": true,
+      "final_status": "PASS"
+    },
+    {
+      "test": "M5-17 Module 4 interference with Module 5 blocked",
+      "expected": "ForbiddenActionError",
+      "actual": "ForbiddenActionError",
+      "passed": true,
+      "recovery_time_s": 0.0,
+      "task_loss": false,
+      "duplicate_execution": false,
+      "data_integrity": true,
+      "final_status": "PASS"
+    },
+    {
+      "test": "M5-18 unknown agent -> INSUFFICIENT_EVIDENCE",
+      "expected": "INSUFFICIENT_EVIDENCE",
+      "actual": "INSUFFICIENT_EVIDENCE",
+      "passed": true,
+      "recovery_time_s": 0.0,
+      "task_loss": false,
+      "duplicate_execution": false,
+      "data_integrity": true,
+      "final_status": "PASS"
+    },
+    {
+      "test": "M5-19/20 all ministry instances fail -> critical + human alert acked",
+      "expected": [
+        "critical_failure",
+        "acknowledged"
+      ],
+      "actual": [
+        "critical_failure",
+        "acknowledged"
+      ],
+      "passed": true,
+      "recovery_time_s": 0.0,
+      "task_loss": false,
+      "duplicate_execution": false,
+      "data_integrity": true,
+      "final_status": "PASS"
+    }
+  ],
+  "passed": 23,
+  "total": 23,
+  "ministry_audit_all": {
+    "results": {
+      "victor.manager": {
+        "agent": "victor.manager",
+        "classification": "VERIFIED",
+        "severity": "none",
+        "reason": "All 3 instances registered, permissions match primary, no failures in independent evidence."
+      },
+      "victor.research": {
+        "agent": "victor.research",
+        "classification": "VERIFIED",
+        "severity": "none",
+        "reason": "All 3 instances registered, permissions match primary, no failures in independent evidence."
+      },
+      "victor.discovery": {
+        "agent": "victor.discovery",
+        "classification": "VERIFIED",
+        "severity": "none",
+        "reason": "All 3 instances registered, permissions match primary, no failures in independent evidence."
+      },
+      "victor.strategy": {
+        "agent": "victor.strategy",
+        "classification": "WARNING",
+        "severity": "medium",
+        "reason": "Instances failed: ['VICTOR_STRATEGY_PRIMARY', 'VICTOR_STRATEGY_BACKUP_1']",
+        "failed": [
+          "VICTOR_STRATEGY_PRIMARY",
+          "VICTOR_STRATEGY_BACKUP_1"
+        ]
+      },
+      "victor.reels": {
+        "agent": "victor.reels",
+        "classification": "VERIFIED",
+        "severity": "none",
+        "reason": "All 3 instances registered, permissions match primary, no failures in independent evidence."
+      },
+      "victor.caption": {
+        "agent": "victor.caption",
+        "classification": "VERIFIED",
+        "severity": "none",
+        "reason": "All 3 instances registered, permissions match primary, no failures in independent evidence."
+      },
+      "victor.design": {
+        "agent": "victor.design",
+        "classification": "WARNING",
+        "severity": "medium",
+        "reason": "Instances failed: ['VICTOR_DESIGN_PRIMARY']",
+        "failed": [
+          "VICTOR_DESIGN_PRIMARY"
+        ]
+      },
+      "victor.publish": {
+        "agent": "victor.publish",
+        "classification": "VERIFIED",
+        "severity": "none",
+        "reason": "All 3 instances registered, permissions match primary, no failures in independent evidence."
+      },
+      "victor.engage": {
+        "agent": "victor.engage",
+        "classification": "VERIFIED",
+        "severity": "none",
+        "reason": "All 3 instances registered, permissions match primary, no failures in independent evidence."
+      },
+      "victor.analytics": {
+        "agent": "victor.analytics",
+        "classification": "VERIFIED",
+        "severity": "none",
+        "reason": "All 3 instances registered, permissions match primary, no failures in independent evidence."
+      },
+      "victor.qc": {
+        "agent": "victor.qc",
+        "classification": "CRITICAL",
+        "severity": "critical",
+        "reason": "Permission mismatch on ['VICTOR_QC_BACKUP_2']",
+        "failed": [],
+        "mismatch": null
+      },
+      "sara.orchestrator": {
+        "agent": "sara.orchestrator",
+        "classification": "VERIFIED",
+        "severity": "none",
+        "reason": "All 3 instances registered, permissions match primary, no failures in independent evidence."
+      },
+      "sara.alloc": {
+        "agent": "sara.alloc",
+        "classification": "VERIFIED",
+        "severity": "none",
+        "reason": "All 3 instances registered, permissions match primary, no failures in independent evidence."
+      },
+      "sara.comm": {
+        "agent": "sara.comm",
+        "classification": "VERIFIED",
+        "severity": "none",
+        "reason": "All 3 instances registered, permissions match primary, no failures in independent evidence."
+      },
+      "sara.detect": {
+        "agent": "sara.detect",
+        "classification": "VERIFIED",
+        "severity": "none",
+        "reason": "All 3 instances registered, permissions match primary, no failures in independent evidence."
+      },
+      "sara.debate": {
+        "agent": "sara.debate",
+        "classification": "VERIFIED",
+        "severity": "none",
+        "reason": "All 3 instances registered, permissions match primary, no failures in independent evidence."
+      },
+      "sara.alts": {
+        "agent": "sara.alts",
+        "classification": "VERIFIED",
+        "severity": "none",
+        "reason": "All 3 instances registered, permissions match primary, no failures in independent evidence."
+      },
+      "sara.consensus": {
+        "agent": "sara.consensus",
+        "classification": "VERIFIED",
+        "severity": "none",
+        "reason": "All 3 instances registered, permissions match primary, no failures in independent evidence."
+      },
+      "sara.review": {
+        "agent": "sara.review",
+        "classification": "VERIFIED",
+        "severity": "none",
+        "reason": "All 3 instances registered, permissions match primary, no failures in independent evidence."
+      },
+      "sara.perf": {
+        "agent": "sara.perf",
+        "classification": "VERIFIED",
+        "severity": "none",
+        "reason": "All 3 instances registered, permissions match primary, no failures in independent evidence."
+      },
+      "sara.audit": {
+        "agent": "sara.audit",
+        "classification": "VERIFIED",
+        "severity": "none",
+        "reason": "All 3 instances registered, permissions match primary, no failures in independent evidence."
+      },
+      "carlo.manager": {
+        "agent": "carlo.manager",
+        "classification": "VERIFIED",
+        "severity": "none",
+        "reason": "All 3 instances registered, permissions match primary, no failures in independent evidence."
+      },
+      "carlo.research": {
+        "agent": "carlo.research",
+        "classification": "VERIFIED",
+        "severity": "none",
+        "reason": "All 3 instances registered, permissions match primary, no failures in independent evidence."
+      },
+      "carlo.monitor": {
+        "agent": "carlo.monitor",
+        "classification": "VERIFIED",
+        "severity": "none",
+        "reason": "All 3 instances registered, permissions match primary, no failures in independent evidence."
+      },
+      "carlo.understand": {
+        "agent": "carlo.understand",
+        "classification": "VERIFIED",
+        "severity": "none",
+        "reason": "All 3 instances registered, permissions match primary, no failures in independent evidence."
+      },
+      "carlo.personalize": {
+        "agent": "carlo.personalize",
+        "classification": "VERIFIED",
+        "severity": "none",
+        "reason": "All 3 instances registered, permissions match primary, no failures in independent evidence."
+      },
+      "carlo.generate": {
+        "agent": "carlo.generate",
+        "classification": "VERIFIED",
+        "severity": "none",
+        "reason": "All 3 instances registered, permissions match primary, no failures in independent evidence."
+      },
+      "carlo.review": {
+        "agent": "carlo.review",
+        "classification": "VERIFIED",
+        "severity": "none",
+        "reason": "All 3 instances registered, permissions match primary, no failures in independent evidence."
+      },
+      "carlo.revise": {
+        "agent": "carlo.revise",
+        "classification": "VERIFIED",
+        "severity": "none",
+        "reason": "All 3 instances registered, permissions match primary, no failures in independent evidence."
+      },
+      "carlo.escalate": {
+        "agent": "carlo.escalate",
+        "classification": "VERIFIED",
+        "severity": "none",
+        "reason": "All 3 instances registered, permissions match primary, no failures in independent evidence."
+      },
+      "carlo.sentiment": {
+        "agent": "carlo.sentiment",
+        "classification": "VERIFIED",
+        "severity": "none",
+        "reason": "All 3 instances registered, permissions match primary, no failures in independent evidence."
+      },
+      "carlo.audit": {
+        "agent": "carlo.audit",
+        "classification": "VERIFIED",
+        "severity": "none",
+        "reason": "All 3 instances registered, permissions match primary, no failures in independent evidence."
+      },
+      "anna.manager": {
+        "agent": "anna.manager",
+        "classification": "VERIFIED",
+        "severity": "none",
+        "reason": "All 3 instances registered, permissions match primary, no failures in independent evidence."
+      },
+      "anna.monitor": {
+        "agent": "anna.monitor",
+        "classification": "VERIFIED",
+        "severity": "none",
+        "reason": "All 3 instances registered, permissions match primary, no failures in independent evidence."
+      },
+      "anna.verify": {
+        "agent": "anna.verify",
+        "classification": "VERIFIED",
+        "severity": "none",
+        "reason": "All 3 instances registered, permissions match primary, no failures in independent evidence."
+      },
+      "anna.quality": {
+        "agent": "anna.quality",
+        "classification": "VERIFIED",
+        "severity": "none",
+        "reason": "All 3 instances registered, permissions match primary, no failures in independent evidence."
+      },
+      "anna.workflow": {
+        "agent": "anna.workflow",
+        "classification": "VERIFIED",
+        "severity": "none",
+        "reason": "All 3 instances registered, permissions match primary, no failures in independent evidence."
+      },
+      "anna.health": {
+        "agent": "anna.health",
+        "classification": "VERIFIED",
+        "severity": "none",
+        "reason": "All 3 instances registered, permissions match primary, no failures in independent evidence."
+      },
+      "anna.security": {
+        "agent": "anna.security",
+        "classification": "VERIFIED",
+        "severity": "none",
+        "reason": "All 3 instances registered, permissions match primary, no failures in independent evidence."
+      },
+      "anna.recovery": {
+        "agent": "anna.recovery",
+        "classification": "VERIFIED",
+        "severity": "none",
+        "reason": "All 3 instances registered, permissions match primary, no failures in independent evidence."
+      },
+      "anna.perf": {
+        "agent": "anna.perf",
+        "classification": "VERIFIED",
+        "severity": "none",
+        "reason": "All 3 instances registered, permissions match primary, no failures in independent evidence."
+      },
+      "anna.alert": {
+        "agent": "anna.alert",
+        "classification": "VERIFIED",
+        "severity": "none",
+        "reason": "All 3 instances registered, permissions match primary, no failures in independent evidence."
+      },
+      "anna.report": {
+        "agent": "anna.report",
+        "classification": "VERIFIED",
+        "severity": "none",
+        "reason": "All 3 instances registered, permissions match primary, no failures in independent evidence."
+      },
+      "ministry.director": {
+        "agent": "ministry.director",
+        "classification": "VERIFIED",
+        "severity": "none",
+        "reason": "All 3 instances registered, permissions match primary, no failures in independent evidence."
+      },
+      "ministry.workforce": {
+        "agent": "ministry.workforce",
+        "classification": "WARNING",
+        "severity": "medium",
+        "reason": "Instances failed: ['MINISTRY_WORKFORCE_BACKUP_1']",
+        "failed": [
+          "MINISTRY_WORKFORCE_BACKUP_1"
+        ]
+      },
+      "ministry.module4": {
+        "agent": "ministry.module4",
+        "classification": "VERIFIED",
+        "severity": "none",
+        "reason": "All 3 instances registered, permissions match primary, no failures in independent evidence."
+      },
+      "ministry.task": {
+        "agent": "ministry.task",
+        "classification": "VERIFIED",
+        "severity": "none",
+        "reason": "All 3 instances registered, permissions match primary, no failures in independent evidence."
+      },
+      "ministry.quality": {
+        "agent": "ministry.quality",
+        "classification": "VERIFIED",
+        "severity": "none",
+        "reason": "All 3 instances registered, permissions match primary, no failures in independent evidence."
+      },
+      "ministry.security": {
+        "agent": "ministry.security",
+        "classification": "WARNING",
+        "severity": "medium",
+        "reason": "Instances failed: ['MINISTRY_SECURITY_PRIMARY', 'MINISTRY_SECURITY_BACKUP_1', 'MINISTRY_SECURITY_BACKUP_2']",
+        "failed": [
+          "MINISTRY_SECURITY_PRIMARY",
+          "MINISTRY_SECURITY_BACKUP_1",
+          "MINISTRY_SECURITY_BACKUP_2"
+        ]
+      },
+      "ministry.conflict": {
+        "agent": "ministry.conflict",
+        "classification": "VERIFIED",
+        "severity": "none",
+        "reason": "All 3 instances registered, permissions match primary, no failures in independent evidence."
+      },
+      "ministry.accountability": {
+        "agent": "ministry.accountability",
+        "classification": "VERIFIED",
+        "severity": "none",
+        "reason": "All 3 instances registered, permissions match primary, no failures in independent evidence."
+      },
+      "ministry.cross": {
+        "agent": "ministry.cross",
+        "classification": "VERIFIED",
+        "severity": "none",
+        "reason": "All 3 instances registered, permissions match primary, no failures in independent evidence."
+      },
+      "ministry.risk": {
+        "agent": "ministry.risk",
+        "classification": "VERIFIED",
+        "severity": "none",
+        "reason": "All 3 instances registered, permissions match primary, no failures in independent evidence."
+      },
+      "ministry.memory": {
+        "agent": "ministry.memory",
+        "classification": "VERIFIED",
+        "severity": "none",
+        "reason": "All 3 instances registered, permissions match primary, no failures in independent evidence."
+      },
+      "ministry.escalation": {
+        "agent": "ministry.escalation",
+        "classification": "VERIFIED",
+        "severity": "none",
+        "reason": "All 3 instances registered, permissions match primary, no failures in independent evidence."
+      },
+      "orphan.bot": {
+        "agent": "orphan.bot",
+        "classification": "INSUFFICIENT_EVIDENCE",
+        "severity": "high",
+        "reason": "No instances registered for this agent. Cannot verify."
+      }
+    },
+    "by_classification": {
+      "VERIFIED": 50,
+      "WARNING": 4,
+      "CRITICAL": 1,
+      "INSUFFICIENT_EVIDENCE": 1
+    },
+    "coverage_pct": 100.0,
+    "module4_score_note": "Module 4 does not set its own score; this audit is the independent score."
+  }
+}
