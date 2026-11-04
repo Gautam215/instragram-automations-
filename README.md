@@ -1,6 +1,6 @@
 # Nexus — "Close to people. Close to Growth."
 
-*Your Instagram, handled — .*
+*Your Instagram, handled — with a human heart.*
 
 Hi. I am going to tell you what Nexus is. I will use small sentences. I will use easy words. You do not need to know hard tech words to understand this.
 
@@ -37,6 +37,34 @@ Seventh, it learns from feedback. If many customers say the same problem, it not
 Eighth, it writes a daily report. The report says what was done. It says what went well. It says what needs a human to look at.
 
 That is the full day. Nothing is hidden. Every step is written in a diary. We call this diary an audit log. You can read it any time.
+
+## What Work Does Nexus Do?
+
+This is the full list of work Nexus does. No hidden work. No extra work. Only this.
+
+1. **Find local products.** Nexus looks for products from local sellers and small makers. It only takes a product if there is real proof, like a shop page. If there is no proof, it says no.
+
+2. **Plan Instagram posts.** Nexus makes Reel ideas. It writes captions. It picks hashtags. It makes a weekly calendar. Victor does this work.
+
+3. **Check every post before it goes out.** Nexus reads each post for lies, rude words, and fake claims. If a post fails, it does not go out. A manager must also say yes. No post goes out without both.
+
+4. **Talk to customers.** Nexus answers customer questions in a kind and clear way. It gives the price. It also tells the limits of the product. It does not push the customer to buy. Carlo does this work, and a different helper checks every message first. Riley checks the message from the customer's view.
+
+5. **Find leads and send DMs, with rules.** Nexus finds business accounts and creators that match a product. This is Laith's work. A DM is sent only if the person is eligible, the message is approved, and the risk score is below 60. No bulk messages. No message to a person who said stop.
+
+6. **Show products and reviews fairly.** Nexus gives product info, features, benefits, and limits. It shows the price only if the price is verified. It shows good and bad reviews both. A review is called verified only if there is proof of purchase.
+
+7. **Ask for feedback and learn from it.** After a purchase, Nexus asks one polite question. It records the answer as it is. If many customers say the same problem, Nexus notes it and suggests a fix. The fix is tested in a safe test room first, never on a real customer first.
+
+8. **Watch over itself.** Anna watches all helpers. If one helper stops, a backup takes over. Work is not lost. Home Ministry checks everything independently. It never changes "not enough proof" to "all good".
+
+9. **Protect the system.** Andy stops bots from harming other bots. Sophia watches for threats and bad messages. Both keep secrets safe. Secrets are never stored as plain values. Security rules can never be changed by the AI itself.
+
+10. **Write a daily report.** Nexus writes what was done, what went well, and what needs a human to look at. Every step is written in a diary, called an audit log. You can read it any time.
+
+What Nexus does NOT do: it does not invent products, prices, followers, trends, or reviews. It does not send a post or a message without approval. It does not bypass Instagram rules. It does not treat a found contact as permission to message. It does not test a fix on a real customer first.
+
+In one line: Nexus does the heavy work of finding, planning, checking, talking, learning, and protecting — and it leaves the final yes or no to a human.
 
 ## Who are the helpers?
 
