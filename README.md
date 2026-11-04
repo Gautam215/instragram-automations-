@@ -322,6 +322,120 @@ Vault uses TLS. TLS is a way to encrypt the connection, so no one in the middle 
 
 Auto-unseal means Vault unlocks itself on restart, using keys stored on the same machine. This solves restarts and crashes. It does not solve a full disk loss. If the whole disk is lost, the keys on that disk are also lost. An off-machine copy would solve that, but that is a separate backup task, and it is not part of this repo.
 
+## How to Set Up Private Keys, Certificates, Vault, and PIN — Step by Step
+
+This section tells you how to set up the secret parts on your own machine. Read it slowly. Follow one step at a time. Do not rush.
+
+Important first rule: these files are private. Never push them to GitHub. Never send them in chat. Never put them in this repo. Keep them only on your own machine. If someone else gets them, they can open your Vault. So keep them safe.
+
+### Step 1. Get Vault
+
+Vault is a tool from HashiCorp. Download Vault version 1.16.3. Put the Vault program in a tools folder on your machine. Make sure the program can run. Test it with one simple command: `vault version`. It should show 1.16.3.
+
+### Step 2. Make certificates
+
+A certificate is like an ID card for a server. It proves the server is who it says it is. You need three files.
+
+First, a CA certificate. CA means the authority that signs other certificates. Think of it as the main stamp.
+
+Second, a server certificate. This is for localhost. Localhost means your own machine. Its address is 127.0.0.1.
+
+Third, private keys for both. A private key is a secret key. Only the owner should have it.
+
+How to make them: use the Python library called cryptography. Make a CA key and a CA certificate. Then make a server key and a server certificate. Sign the server certificate with the CA key. In the server certificate, add two names: localhost and 127.0.0.1. These are called SANs. SAN means extra names on the certificate. Without them, Vault will not accept the connection.
+
+Where to keep them: put them in a certs folder, for example `vault-prod/certs/`. Keep the private key files with strict permission. On Linux, that means mode 0600. Mode 0600 means only you can read and write the file. No one else can. Never push this folder to GitHub.
+
+### Step 3. Write the Vault config
+
+A config file tells Vault how to run. It has these parts.
+
+Listener: this is the address Vault listens on. Use 127.0.0.1 and port 18202 for the API. Use port 18203 for cluster talk.
+
+Storage: use Raft. Raft is a way to store data in a safe, shared way. Give it a folder path and a node name, like node1.
+
+TLS files: point to your server certificate, your server private key, and your CA certificate from Step 2.
+
+API address: this is the full address, like https://127.0.0.1:18202. Note the https. That means the connection is encrypted.
+
+### Step 4. Start Vault and init it
+
+Start Vault with your config file. Then init it. Init means first-time setup. Use 3 key shares and a threshold of 2. That means Vault makes 3 unlock keys. You need any 2 of them to unlock. No single key alone can unlock it.
+
+Init gives you two things: 3 unseal keys and 1 root token. Unseal keys unlock Vault. Root token is the master login. Save both in files with mode 0600, only on your machine. Do not share them. Do not push them. Do not put them in chat.
+
+### Step 5. Unseal Vault
+
+When Vault starts, it is sealed. Sealed means locked. To unlock it, run the unseal command twice, each time with a different unseal key from Step 4. After 2 keys, Vault becomes unsealed. Now it can work.
+
+### Step 6. Turn on KV and transit
+
+KV means key-value store. It is like a small safe drawer. You put a secret in, and you take it out with a name. Turn on KV version 2. Then test it: write a test secret, then read it back. If you can read what you wrote, KV works.
+
+Transit means signing without showing the key. You ask Vault to sign something. Vault signs it inside. The private key never leaves Vault. Turn on transit. Make an Ed25519 key inside transit. Ed25519 is a type of signing key. Test it: ask Vault to sign a test message. If it signs, transit works.
+
+### Step 7. Use auto-unseal, so you do not type keys every time
+
+Typing keys on every restart is painful. And it is easy to lose keys. So this project has a helper: `homecard/vault_autounseal.py`.
+
+Run it like this:
+
+```bash
+.venv/bin/python homecard/vault_autounseal.py start
+```
+
+What it does, in simple words: if Vault is not running, it starts it. If Vault is not init, it inits it and saves keys in a local state file. If Vault is sealed, it unlocks it with the saved keys. You do not type any key.
+
+Where are the keys saved? In a local state file, with mode 0600, on the same machine, next to the Raft data. This file is never pushed. This solves restarts and crashes. It does not solve a full disk loss. If the whole disk is lost, the keys on that disk are also lost. For that case, you would need a copy on another machine. That is a separate backup task. It is not part of this repo.
+
+### Step 8. Add more nodes for high availability (optional, but good)
+
+High availability means the system keeps working even if one part stops. For that, run 3 Vault nodes, not 1.
+
+Node 1 uses ports 18202 and 18203. Node 2 uses ports 18212 and 18213. Node 3 uses ports 18222 and 18223. Each node has its own config file and its own Raft folder.
+
+To join node 2 and node 3 to node 1, use the raft join command. Important detail: the CA certificate must be given with an @ sign and a full absolute path, like `@/home/yourname/tools/vault-prod/certs/ca.pem`. Do not use `~` in the path. Vault does not expand `~`. If you miss the @ sign, Vault will treat the path text as the certificate itself, and join will fail with a TLS error. This exact mistake happened before, and the @ sign with a full path fixed it.
+
+After join, check the peers. You should see 3 nodes. One is the leader. Two are followers. All three should be voters. Failure tolerance should be 1. That means the cluster can survive 1 node stopping. This was tested: when node 1 was stopped, node 2 became leader, and data was still readable. Then node 1 came back as a follower.
+
+### Step 9. Set up SoftHSM and PIN
+
+SoftHSM is a software HSM. HSM means hardware security module, a special safe box for keys. SoftHSM is the software version of that box. It is not hardware, but it works the same way for tests.
+
+Install it with your system package tool: `softhsm2` and `softhsm2-util`. Then make a config file. The config file tells SoftHSM where to keep its tokens. A token is like a safe drawer inside SoftHSM. Put the token folder in your home folder, not in a system folder that may be wiped. For example, a tokens folder under your workspace tools folder.
+
+Then init a token. Give it a label, like `homecard`. When you init, SoftHSM asks for two PINs: a SO PIN (security officer PIN) and a user PIN. A PIN is a secret number, like a password. Choose your own PINs. Do not use the same PIN as your other passwords. Do not share them.
+
+Where to keep the PINs: in a file with mode 0600, only on your machine. Never push this file. Never put PINs in chat. Never put PINs in this repo. If you lose the PINs, you cannot open the token again. So keep the file safe, but private.
+
+Then generate a test key inside the token. For example, an EC key with curve secp256r1. EC is a type of key. secp256r1 is the curve name. If the key is made, SoftHSM works.
+
+Note: Vault was not moved to SoftHSM seal in this project. Vault still uses its own seal plus transit signing. Moving Vault to SoftHSM seal would change how Vault unlocks. That needs your approval first, because it changes the production Vault setup. So do not do it without asking.
+
+### Step 10. Set up the identity vault passphrases
+
+The bot identity system has its own vault, separate from HashiCorp Vault. It uses passphrases. A passphrase is a long password made of words.
+
+You need a primary passphrase and recovery passphrases. Primary is the main one. Recovery is the backup one.
+
+Rule: if you log in with a recovery passphrase, you must set a new primary passphrase at once. After that, the old primary stops working. It is dead. This is on purpose. It stops an old leaked passphrase from working forever.
+
+If both passphrases are lost, there is a break-glass process. Break-glass means emergency. It needs 2 different approvers plus a human approval. Then a new identity is issued. The old identity is retired. Old keys cannot be recovered. That is by design. There is no backdoor. A system that lets you recover without any saved secret and without any approver would be a backdoor. So this project does not do that.
+
+### Quick checklist, before you say setup is done
+
+- Vault version shows 1.16.3.
+- Certificates exist, with localhost and 127.0.0.1 in SANs, private keys at mode 0600, folder not pushed.
+- Vault init done with 3 shares, threshold 2, keys and root token saved at mode 0600, only locally.
+- Vault unsealed, KV write and read tested, transit signing tested.
+- Auto-unseal wrapper tested: stop Vault, start it with the wrapper, secret is still readable, no manual key typing.
+- If HA is used: 3 nodes, all voters, leader-kill test passed.
+- SoftHSM token exists, test key made, PIN file at mode 0600, not pushed.
+- Identity passphrases set, recovery rotation rule understood.
+- Nothing private is in GitHub, chat, or this repo.
+
+If any item in this checklist fails, setup is not done. Fix that item first. Do not claim setup is done with a failed item.
+
 ## Instagram, in Simple Words
 
 The Instagram account used for testing is yoma.n6810. Its display name is "yo man". At last check, it had 0 posts, 0 followers, and 0 following. No bio. This is a fresh test account.
