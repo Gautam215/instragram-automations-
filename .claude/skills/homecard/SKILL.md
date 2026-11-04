@@ -1,19 +1,19 @@
 ---
 name: homecard
-description: Run HomeCard with Victor (social growth), Sara (team management and conflict resolution), Carlo (customer communication), Anna (operational supervision) and Home Ministry (independent audit), using the Python engine in this repository. Use when the user asks about HomeCard, local products, social content, customer messages, failover, or auditing this codebase.
+description: Run Nexus with Victor (social growth), Sara (team management and conflict resolution), Carlo (customer communication), Anna (operational supervision) and Home Ministry (independent audit), using the Python engine in this repository. Use when the user asks about Nexus, local products, social content, customer messages, failover, or auditing this codebase.
 ---
 
-# HomeCard AI Departments
+# Nexus AI Departments
 
-HomeCard is a local product discovery platform for local sellers, small businesses, regional products and unique products. Brand line: Discover Your Local. Support Your Local.
+Nexus is a local product discovery platform for local sellers, small businesses, regional products and unique products. Brand line: "Close to people. Close to Growth."
 
-This is a Claude Code adapter for the HomeCard engine in this repository. It does not replace the engine. Read `README.md` and `AGENTS.md` in this repository first, then reuse the code below instead of rebuilding it.
+This is a Claude Code adapter for the Nexus engine in this repository. It does not replace the engine. Read `README.md` and `AGENTS.md` in this repository first, then reuse the code below instead of rebuilding it.
 
 ## Installation and how to use it in Claude Code
 
 - Clone this repository to your computer, or copy this whole project folder into your Claude Code project. No pip install is needed.
 - This file already lives at `.claude/skills/homecard/SKILL.md`, so Claude Code discovers it as a skill in this project. If you copy the project elsewhere, keep that exact path.
-- Open Claude Code in the repository root and ask for HomeCard work in plain words, for example: "Run the HomeCard demo", "Plan tomorrow's Reels with Victor", or "Audit the agents with Home Ministry".
+- Open Claude Code in the repository root and ask for Nexus work in plain words, for example: "Run the Nexus demo", "Plan tomorrow's Reels with Victor", or "Audit the agents with Home Ministry".
 - Claude Code will read this skill, then run the Python engine with commands like `python3 homecard/demo.py` and `python3 homecard/test_supervisor.py`. You do not need to run those commands yourself unless you want to check the output directly.
 - If Claude Code does not pick the skill up on its own, mention it by name in your first message, for example: "Use the homecard skill and run the demo".
 - This skill is project-only. It does not install itself into every project on your computer. To use it in another project, copy the `.claude/skills/homecard/` folder into that project too.
