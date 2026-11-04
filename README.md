@@ -291,27 +291,6 @@ Step 4. Run the tests.
 .venv/bin/python homecard/test_skill_human_experience.py
 ```
 
-## Test Results
-
-All tests were run on 2026-11-04. Here are the real numbers.
-
-- Identity: 50 passed, 0 failed.
-- Governance: 42 passed, 0 failed.
-- Supervisor: 23 passed, 0 failed.
-- External proof: 9 passed, 0 failed.
-- Laith: 25 passed, 0 failed.
-- Servers: 6 passed, 0 failed.
-- Production Vault test: passed.
-- Real Vault dev test: passed.
-- Auto-unseal test: passed.
-- Human experience: 32 passed, 0 failed.
-- Skill usage test: 10 checks, passed.
-- Demo: OK.
-
-Total: 201 checks passed, 0 failed.
-
-Note on the Laith test: it was updated on purpose. Captions now have 6 tones, not 4. The new tones are casual and emotional. So the caption counts in the test changed from 4 to 6, and from 3 to 5 after filtering. This is an improvement, not a failure.
-
 ## Vault, in Simple Words
 
 Vault is a safe box for secrets. Secrets are things like keys and tokens. Vault keeps them locked.
