@@ -1,18 +1,20 @@
-# HomeCard — Discover Your Local. Support Your Local.
+# Nexus — "Close to people. Close to Growth."
 
-Hi. I am going to tell you what HomeCard is. I will use small sentences. I will use easy words. You do not need to know hard tech words to understand this.
+*Your Instagram, handled — with a human heart.*
 
-## What is HomeCard?
+Hi. I am going to tell you what Nexus is. I will use small sentences. I will use easy words. You do not need to know hard tech words to understand this.
 
-HomeCard is a way to find local products. Think of your own town or city. Small shops make nice things. Local makers make nice things. But big online shops show only big brands. So small sellers stay hidden.
+## What is Nexus?
 
-HomeCard changes that. It helps people find local sellers. It helps people find small shops. It helps people find special products from near them. The line for HomeCard is simple: Discover Your Local. Support Your Local.
+Nexus is a way to find local products. Think of your own town or city. Small shops make nice things. Local makers make nice things. But big online shops show only big brands. So small sellers stay hidden.
 
-This repo is the brain of HomeCard. It is a team of AI helpers. They work together. They plan posts. They talk to customers. They check each other's work. They keep everything honest.
+Nexus changes that. It helps people find local sellers. It helps people find small shops. It helps people find special products from near them. The line for Nexus is simple: "Close to people. Close to Growth."
+
+This repo is the brain of Nexus. It is a team of AI helpers. They work together. They plan posts. They talk to customers. They check each other's work. They keep everything honest.
 
 ## What problem does it solve?
 
-A small seller has a good product. But no one sees it. A buyer wants something special. But they only see the same big brands. HomeCard joins these two people. The seller gets seen. The buyer gets something real and local.
+A small seller has a good product. But no one sees it. A buyer wants something special. But they only see the same big brands. Nexus joins these two people. The seller gets seen. The buyer gets something real and local.
 
 ## What does it do, day by day?
 
@@ -38,7 +40,7 @@ That is the full day. Nothing is hidden. Every step is written in a diary. We ca
 
 ## Who are the helpers?
 
-HomeCard has many helpers. Each helper has one job. Let me introduce them in simple words.
+Nexus has many helpers. Each helper has one job. Let me introduce them in simple words.
 
 ### Victor — Social Media Growth
 
@@ -197,19 +199,19 @@ These rules are hard. They are not suggestions. They are enforced in code.
 13. Security rules can never be changed by the AI itself.
 14. Simulated posts and messages are never shown as real.
 
-If you remember nothing else, remember this: HomeCard would rather say "I do not know" than invent an answer. Honesty is the core of this system.
+If you remember nothing else, remember this: Nexus would rather say "I do not know" than invent an answer. Honesty is the core of this system.
 
 ## The Two Skills in This Repo
 
 This repo has two skills. A skill is a guide. It tells an AI assistant how to use this system. It does not rebuild the system. It reuses the code here.
 
-### Skill 1: HomeCard AI Departments
+### Skill 1: Nexus AI Departments
 
 Folder: `skills/homecard/`
 
 This skill covers Victor, Sara, Carlo, Anna, and Home Ministry. It tells the assistant how to plan posts, solve fights, talk to customers, supervise helpers, and audit the system. It uses the code in the `homecard/` folder.
 
-### Skill 2: Riley — HomeCard Human Communication and Premium Experience
+### Skill 2: Riley — Nexus Human Communication and Premium Experience
 
 Folder: `skills/homecard-human-experience/`
 
@@ -242,8 +244,8 @@ Here is the full list, in simple words.
 - `requirements.txt` — The Python library needed: cryptography, version 50.0.2.
 - `skills/homecard/` — Skill 1, as described above.
 - `skills/homecard-human-experience/` — Skill 2, as described above.
-- `.claude/skills/homecard/` — The same HomeCard skill, in a form for Claude Code.
-- `.cursor/rules/homecard.mdc` — The same HomeCard skill, in a form for Cursor.
+- `.claude/skills/homecard/` — The same Nexus skill, in a form for Claude Code.
+- `.cursor/rules/homecard.mdc` — The same Nexus skill, in a form for Cursor.
 - `AGENTS.md` — Notes for coding agents that work in this repo.
 
 Files that are NOT in this repo, on purpose: private keys, passwords, Vault keys, tokens, and PINs. Those stay on the local machine only. They are never pushed. The `.venv` folder is also never pushed. It is a local Python setup.
@@ -455,4 +457,4 @@ This project uses the MIT licence. See the LICENSE file. The `.gitignore` and LI
 
 ## Final Word
 
-HomeCard is built on one idea. Local sellers deserve to be seen. Customers deserve honest talk. No fake numbers. No pressure. No hidden limits. If the system does not know, it says so. If it needs a human, it asks for one. That is the whole point.
+Nexus is built on one idea. Local sellers deserve to be seen. Customers deserve honest talk. No fake numbers. No pressure. No hidden limits. If the system does not know, it says so. If it needs a human, it asks for one. That is the whole point.

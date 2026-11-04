@@ -1,10 +1,10 @@
-# HomeCard — agent instructions
+# Nexus — agent instructions
 
 This file is for any AI coding agent (Claude Code, Cursor, Codex, and others) working in this repository. Read `README.md` first for the human-friendly setup guide.
 
 ## What this is
 
-HomeCard is a local product discovery platform: local sellers, small businesses, regional and unique products. Brand line: Discover Your Local. Support Your Local.
+Nexus is a local product discovery platform: local sellers, small businesses, regional and unique products. Brand line: "Close to people. Close to Growth."
 
 Departments, all in `homecard/`:
 
@@ -23,7 +23,7 @@ Total: 55 agents, each with one Primary and two backup instances (165 instances)
 - Cursor: this project already contains `.cursor/rules/homecard.mdc` with `alwaysApply: true`, so the rule applies automatically here. Keep that path if you copy the project elsewhere, and mention the rule file if it is not applied on its own.
 - Other coding agents: read this `AGENTS.md` file first, then `README.md`.
 - Use it in plain words, naming the department when you know it: Victor for social content, Sara for resolving a disagreement, Carlo for a customer message, Anna for health and failover, Home Ministry for an independent audit.
-- Example requests: "Run the HomeCard demo", "Plan 3 Reels for this week", "Draft a customer reply and get it Human-Touch reviewed", "Check agent health and failovers", "Audit the agents independently".
+- Example requests: "Run the Nexus demo", "Plan 3 Reels for this week", "Draft a customer reply and get it Human-Touch reviewed", "Check agent health and failovers", "Audit the agents independently".
 - After any change, run `python3 homecard/demo.py` and `python3 homecard/test_supervisor.py` and show the result before claiming the work is done.
 
 ## How to run it
