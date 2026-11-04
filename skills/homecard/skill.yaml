@@ -1,5 +1,5 @@
 name: "homecard"
-title: "HomeCard AI Departments"
-description: "Run HomeCard with Victor (social growth), Sara (team management and conflict resolution) and Carlo (customer communication), using the existing engine in ~/workspace/homecard-ai/."
+title: "Nexus AI Departments"
+description: "Run Nexus with Victor (social growth), Sara (team management and conflict resolution) and Carlo (customer communication), using the existing engine in ~/workspace/homecard-ai/."
 category: "Work and knowledge"
 include_in_prompt: true

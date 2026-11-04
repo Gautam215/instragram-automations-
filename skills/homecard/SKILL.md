@@ -1,6 +1,6 @@
-# HomeCard AI Departments
+# Nexus AI Departments
 
-HomeCard is a local product discovery platform for local sellers, small businesses, regional products and unique products. Brand line: Discover Your Local. Support Your Local.
+Nexus is a local product discovery platform for local sellers, small businesses, regional products and unique products. Brand line: "Close to people. Close to Growth."
 
 Reuse the engine below instead of rebuilding it.
 
@@ -62,7 +62,7 @@ Reuse the engine below instead of rebuilding it.
 
 - Run `python3 homecard/test_supervisor.py` and `python3 homecard/dashboard.py` from `./` to verify supervision and audit, and check `reports/supervisor_bundle.json`, `reports/dashboard.html` and `reports/audit_dashboard.html`.
 
-## Change HomeCard safely
+## Change Nexus safely
 
 - Make the smallest change that fully solves the request, reusing the existing modules and their conventions.
 
