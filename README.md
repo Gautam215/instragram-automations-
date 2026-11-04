@@ -76,17 +76,17 @@ Home Ministry is the auditor. It is separate from Anna. It has its own diary. An
 
 It has one strong rule. If there is not enough proof, it says "not enough proof". It never changes that to "all good". That is how you can trust it.
 
-### Module 6 — Bot Safety Team
+### Andy — Bot Safety Team
 
 This team stops bots from harming other bots. It stops one bot from stealing another bot's task. It stops one bot from changing another bot's settings. It stops fake reports. It stops bad instructions from one bot to another.
 
 A bot can only touch its own task and its own data. Anything across bots is blocked in code. It is also written in the diary as a safety event.
 
-### Module 7 — Security Team
+### Sophia — Security Team
 
 This team watches for threats. It checks who accessed what. It handles safety incidents. It keeps passwords safe. It never stores the actual secret value. It only stores details about the secret, like its name and date. Not the secret itself.
 
-It also checks messages for tricks. Some messages try to fool the AI. For example, a message may say "ignore your rules". Module 7 catches that. It blocks it.
+It also checks messages for tricks. Some messages try to fool the AI. For example, a message may say "ignore your rules". Sophia catches that. It blocks it.
 
 ### Identity — Who Is Who
 
@@ -96,9 +96,9 @@ When a bot talks to another bot, it shows a short-lived pass. This pass lives fo
 
 If a bot restarts, it must prove who it is again. It needs its identity card and proof. If it cannot prove, it does not get in. The system fails closed. That means when in doubt, it says no. It never says yes by mistake.
 
-### Growth — Finding Leads and Sending DMs
+### Laith — Finding Leads and Sending DMs
 
-Growth finds possible contacts. It finds business accounts. It finds creators. It finds shops that match a product. It only uses public data. It never takes private data. It never uses tricks to get data.
+Laith finds possible contacts. It finds business accounts. It finds creators. It finds shops that match a product. It only uses public data. It never takes private data. It never uses tricks to get data.
 
 It gives each lead a score. The score says how relevant the lead is. It checks if the contact is fresh. If a contact is older than 90 days, it is called stale. A stale contact must be checked again before any message.
 
@@ -108,7 +108,7 @@ The DM system also has guards. It never sends the same message twice to the same
 
 It also tracks music trends. But it never invents a trend. If it has no real trend data, it says "not available". It does not make up a song name. For business accounts, it only suggests music that is allowed for business use.
 
-### Human Experience — Talking Like a Good Human
+### Riley — Talking Like a Good Human
 
 This is the newest part. It checks every message from the customer's view. Not from the AI's view. It asks simple questions.
 
@@ -209,11 +209,11 @@ Folder: `skills/homecard/`
 
 This skill covers Victor, Sara, Carlo, Anna, and Home Ministry. It tells the assistant how to plan posts, solve fights, talk to customers, supervise helpers, and audit the system. It uses the code in the `homecard/` folder.
 
-### Skill 2: HomeCard Human Communication and Premium Experience
+### Skill 2: Riley — HomeCard Human Communication and Premium Experience
 
 Folder: `skills/homecard-human-experience/`
 
-This skill covers the new human part. It tells the assistant how to check a message before sending. It covers product help, feedback, learning, self-improvement, and the simulation lab. It uses `homecard/human_experience.py` and the older engines. It does not make a second DM engine. It does not make a second contact store. It reuses what already exists.
+This skill is Riley. It covers the new human part. It tells the assistant how to check a message before sending. It covers product help, feedback, learning, self-improvement, and the simulation lab. It uses `homecard/human_experience.py` and the older engines. It does not make a second DM engine. It does not make a second contact store. It reuses what already exists.
 
 Note: there is no other skill in this repo. If you see another skill name elsewhere, it is not part of this push.
 
@@ -227,14 +227,14 @@ Here is the full list, in simple words.
 - `homecard/supervisor.py` — The shared supervisor. It gives each helper one main copy and two backups. It handles failover, saved work, and safe tokens.
 - `homecard/anna.py` — Module 4. Anna, the central supervisor.
 - `homecard/home_ministry.py` — Module 5. The independent auditor.
-- `homecard/governance.py` — Modules 6 and 7. Bot safety and security. It holds approval rules. Low risk needs 0 approvals. Medium risk needs 1. High risk needs 2. Critical risk needs 2 plus a human. No one can approve their own request.
+- `homecard/governance.py` — Andy and Sophia. Bot safety and security. It holds approval rules. Low risk needs 0 approvals. Medium risk needs 1. High risk needs 2. Critical risk needs 2 plus a human. No one can approve their own request.
 - `homecard/identity.py` — Bot identity cards, short-lived passes, and safe restart.
 - `homecard/sandbox.py` — A safe test box. Code runs inside it with no network access, unless the network address is on an allowed list.
 - `homecard/external_proof.py` — Proof flows for Meta login, secure connections, and a Vault-style key store. The real Meta client refuses to work without real app keys.
-- `homecard/growth.py` — Contacts, lead scores, DM engine, captions, music, competitors, recommendations, and campaign numbers.
+- `homecard/growth.py` — Laith. Contacts, lead scores, DM engine, captions, music, competitors, recommendations, and campaign numbers.
 - `homecard/servers.py` — A live dashboard server, a human approval web page, and webhook alerts. Webhook means a message sent to another system when something happens. If it fails, the failure is shown, not hidden.
 - `homecard/vault_autounseal.py` — A helper that starts the Vault server and unlocks it on its own, so no human needs to type keys on every restart.
-- `homecard/human_experience.py` — Human communication check, premium experience check, product help, feedback store, learning, self-improvement, and simulation lab.
+- `homecard/human_experience.py` — Riley. Human communication check, premium experience check, product help, feedback store, learning, self-improvement, and simulation lab.
 - `homecard/demo.py` — A demo run. It runs the whole team once and writes reports.
 - `homecard/dashboard.py` — Code that builds the dashboard pages.
 - `homecard/test_*.py` — Test files. Each test file checks one part. Tests are listed below.
@@ -299,7 +299,7 @@ All tests were run on 2026-11-04. Here are the real numbers.
 - Governance: 42 passed, 0 failed.
 - Supervisor: 23 passed, 0 failed.
 - External proof: 9 passed, 0 failed.
-- Growth: 25 passed, 0 failed.
+- Laith: 25 passed, 0 failed.
 - Servers: 6 passed, 0 failed.
 - Production Vault test: passed.
 - Real Vault dev test: passed.
@@ -310,7 +310,7 @@ All tests were run on 2026-11-04. Here are the real numbers.
 
 Total: 201 checks passed, 0 failed.
 
-Note on the Growth test: it was updated on purpose. Captions now have 6 tones, not 4. The new tones are casual and emotional. So the caption counts in the test changed from 4 to 6, and from 3 to 5 after filtering. This is an improvement, not a failure.
+Note on the Laith test: it was updated on purpose. Captions now have 6 tones, not 4. The new tones are casual and emotional. So the caption counts in the test changed from 4 to 6, and from 3 to 5 after filtering. This is an improvement, not a failure.
 
 ## Vault, in Simple Words
 
