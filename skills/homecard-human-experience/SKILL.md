@@ -1,6 +1,6 @@
-# Riley — HomeCard Human Communication & Premium Experience
+# Riley — Nexus Human Communication & Premium Experience
 
-This skill is the human-centric upgrade to the existing HomeCard Instagram AI system. It does NOT replace Victor, Sara, Carlo, Anna, Home Ministry, Governance, Identity or Laith — it sits on top of them and evaluates every message from the recipient's perspective before anything is sent.
+This skill is the human-centric upgrade to the existing Nexus Instagram AI system. It does NOT replace Victor, Sara, Carlo, Anna, Home Ministry, Governance, Identity or Laith — it sits on top of them and evaluates every message from the recipient's perspective before anything is sent.
 
 ## Reuse the existing engine first
 
@@ -41,4 +41,4 @@ Before adding anything, classify it: Already Implemented / Partially Implemented
 
 - Real Instagram posting, DM sending and analytics need the official Instagram integration + the user's Meta app / connector connection. The browser session signed in as yoma.n6810 is a browser session, not the connector. Until that connection exists, the real channel blocks and simulations are the only safe test.
 - Hardware HSM/TPM: SoftHSM software HSM is available in this VM; hardware HSM/TPM is not.
-- 3-node Vault HA: now running (node1 leader + node2/node3 voters, failover tested) — see the Vault section of the HomeCard README.
+- 3-node Vault HA: now running (node1 leader + node2/node3 voters, failover tested) — see the Vault section of the Nexus README.
