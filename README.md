@@ -127,6 +127,48 @@ to refresh them.
 
 ---
 
+## How to use it in other AI agents (installation + use)
+
+You do not need Muse to use HomeCard. The code is plain Python, so any coding agent that can open a folder and run a terminal can use it. The only Muse-specific part is the Muse skill format — the instructions themselves work everywhere.
+
+### Claude Code — installation and use
+
+1. Clone this repository and open it in Claude Code. No pip install is needed.
+2. The skill is already at `.claude/skills/homecard/SKILL.md` in this project, so Claude Code discovers it here. If you copy the project elsewhere, keep that exact path.
+3. Ask in plain words, for example: "Use the homecard skill and run the demo".
+4. Claude Code will run `python3 homecard/demo.py` for you. You can also run it yourself to see the output directly.
+
+### Cursor — installation and use
+
+1. Clone this repository and open it in Cursor. No pip install is needed.
+2. The rule is already at `.cursor/rules/homecard.mdc` with `alwaysApply: true`, so Cursor applies it automatically to HomeCard work in this project. If you copy the project elsewhere, keep that exact path.
+3. Ask Cursor Agent in plain words, for example: "Follow the HomeCard rule and plan Reels with Victor".
+4. If Cursor does not apply the rule on its own, mention it: "Follow .cursor/rules/homecard.mdc".
+
+### ChatGPT / Claude.ai (website chat) — installation and use
+
+1. Upload `README.md` and this whole project folder (or a ZIP of it) into a Custom GPT or Project, and tell it: "Follow the HomeCard instructions in README.md".
+2. You can ask it to plan content, draft customer replies, or explain the code, and it can run the demo in Code Interpreter where that is available.
+3. Know the limit: website chat cannot do Muse-style persistent supervision, live dashboards, or long-running monitoring. For the full system, use Claude Code, Cursor, or another terminal coding agent above.
+
+### Any other coding agent — installation and use
+
+1. Clone the repository and open it in that agent.
+2. Point the agent at `AGENTS.md` in the repository root. That file is written for Claude Code, Cursor, Codex, and other coding agents alike.
+3. Ask in plain words. The agent should read `AGENTS.md`, then run the Python engine — it should not rebuild the system from scratch.
+
+### What to ask it — everyday examples
+
+You do not need special commands. Just say what you want, and name the department if you know it:
+
+- Victor: "Plan 3 Reels for this week for local handmade products, with captions and hashtags."
+- Sara: "Two helpers disagree on which Reel to publish. Resolve it with evidence and record the decision."
+- Carlo: "A customer asked about our products in Hinglish. Draft a warm, premium reply, and get it Human-Touch reviewed before sending."
+- Anna: "Check if every agent is healthy, and show me any failover that happened."
+- Home Ministry: "Audit the agents independently and tell me if any report does not match the real evidence."
+
+After any change, ask the agent to run `python3 homecard/demo.py` and `python3 homecard/test_supervisor.py` and show you the result, before it claims the work is done.
+
 ## How do I add a real product?
 
 Please read this part carefully, because it matters:
