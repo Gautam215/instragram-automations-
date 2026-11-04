@@ -1,21 +1,21 @@
 ---
-description: HomeCard AI departments — Victor, Sara, Carlo, Anna and Home Ministry. Apply to all HomeCard work in this repository.
+description: Nexus AI departments — Victor, Sara, Carlo, Anna and Home Ministry. Apply to all Nexus work in this repository.
 globs:
   - "homecard/**"
   - "*.md"
 alwaysApply: true
 ---
 
-# HomeCard (Cursor rule)
+# Nexus (Cursor rule)
 
-HomeCard is a local product discovery platform. Brand line: Discover Your Local. Support Your Local.
+Nexus is a local product discovery platform. Brand line: "Close to people. Close to Growth."
 
 ## Installation and how to use it in Cursor
 
 - Clone this repository, or copy this whole project folder, and open it in Cursor. No pip install is needed.
-- This file already lives at `.cursor/rules/homecard.mdc` with `alwaysApply: true`, so Cursor applies it automatically to HomeCard work in this project. You do not need to turn anything on.
+- This file already lives at `.cursor/rules/homecard.mdc` with `alwaysApply: true`, so Cursor applies it automatically to Nexus work in this project. You do not need to turn anything on.
 - If you copy the project elsewhere, keep that exact path, otherwise Cursor will not find the rule.
-- Ask Cursor Agent in plain words, for example: "Run the HomeCard demo", "Plan Reels with Victor", or "Check the agents with Home Ministry". Cursor will read this rule and run the Python engine for you.
+- Ask Cursor Agent in plain words, for example: "Run the Nexus demo", "Plan Reels with Victor", or "Check the agents with Home Ministry". Cursor will read this rule and run the Python engine for you.
 - Everyday examples: Victor — "Plan 3 Reels for this week"; Sara — "Resolve this disagreement with evidence"; Carlo — "Draft a customer reply and get it Human-Touch reviewed"; Anna — "Check agent health and failovers"; Home Ministry — "Audit the agents independently". After any change, ask Cursor to run `python3 homecard/demo.py` and `python3 homecard/test_supervisor.py` and show the result.
 - If Cursor does not apply the rule on its own, mention the file in chat, for example: "Follow .cursor/rules/homecard.mdc and run the demo".
 - This rule is project-only. It does not apply to other projects unless you copy the `.cursor/rules/` folder into them too.
