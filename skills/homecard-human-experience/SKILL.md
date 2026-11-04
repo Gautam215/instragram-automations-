@@ -1,6 +1,6 @@
-# HomeCard Human Communication & Premium Experience
+# Riley — HomeCard Human Communication & Premium Experience
 
-This skill is the human-centric upgrade to the existing HomeCard Instagram AI system. It does NOT replace Victor, Sara, Carlo, Anna, Home Ministry, Governance, Identity or Growth — it sits on top of them and evaluates every message from the recipient's perspective before anything is sent.
+This skill is the human-centric upgrade to the existing HomeCard Instagram AI system. It does NOT replace Victor, Sara, Carlo, Anna, Home Ministry, Governance, Identity or Laith — it sits on top of them and evaluates every message from the recipient's perspective before anything is sent.
 
 ## Reuse the existing engine first
 
