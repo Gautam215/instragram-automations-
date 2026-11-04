@@ -1,4 +1,4 @@
-"""Module 6 (Bot-to-Bot Security & Anti-Sabotage) + Module 7 (Security
+"""Andy (Bot-to-Bot Security & Anti-Sabotage) + Sophia (Security
 Operations) + Decentralized Governance, built ON TOP of the existing system.
 
 Audit first (2026-11-04): existing Modules 1-5 are NOT replaced or renamed.
@@ -47,7 +47,7 @@ from .core import Agent
 from .supervisor import TamperEvidentLog
 
 # ---------------------------------------------------------------- bots
-# Module 6: preventive enforcement. Module 7: operations / monitoring.
+# Andy: preventive enforcement. Sophia: operations / monitoring.
 # Independent by construction: different manager ids, no shared control.
 MODULE6_BOTS = [
     ("security.guard", "Task & Ownership Guard", "Block task stealing, hijacking, unauthorised reassignment and priority changes"),

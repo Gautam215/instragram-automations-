@@ -135,7 +135,7 @@ def main():
     g.record_health("bot_a", success=8, failure=2, unauth=0, api_calls=10, resource=5, quality=0.9)
     rep = g.health_report("bot_a")
     check("low-score bot not auto-disabled", rep["auto_disabled"] is False and rep["success_rate"] == 0.8)
-    check("security bots defined (Module 6 + 7)", len(build_security_agents()) == 18)
+    check("security bots defined (Andy + Sophia)", len(build_security_agents()) == 18)
 
     print(f"\nRESULT: {PASSED} passed, {FAILED} failed")
     return 1 if FAILED else 0

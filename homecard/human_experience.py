@@ -1,4 +1,4 @@
-"""Human Communication, Premium Experience, Feedback & Self-Improving Ecosystem.
+"""Riley — Human Communication, Premium Experience, Feedback & Self-Improving Ecosystem.
 
 AUDIT FIRST (new prompt, section 2) — what already existed, what was added here:
 - Already Implemented (NOT re-implemented): ContactStore/scoring/verification/

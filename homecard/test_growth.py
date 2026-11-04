@@ -1,4 +1,4 @@
-"""Growth tests — mandatory 16 from the prompt + 5 special features.
+"""Laith tests — mandatory 16 from the prompt + 5 special features.
 Run: .venv/bin/python homecard/test_growth.py
 No real Instagram, no scraping, no bulk DM: sending is simulated and
 gated, real channel blocks without configuration."""

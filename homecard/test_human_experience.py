@@ -1,4 +1,4 @@
-"""Human Experience tests — new prompt, only missing/partial features.
+"""Riley tests — new prompt, only missing/partial features.
 Run: .venv/bin/python homecard/test_human_experience.py
 Nothing here sends a real DM/post: SimulationLab uses the simulated
 channel only, and all other checks are pure evaluation."""

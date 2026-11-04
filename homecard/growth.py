@@ -1,4 +1,4 @@
-"""Instagram Growth, Outreach & Intelligence System (100 points) —
+"""Laith — Instagram Growth, Outreach & Intelligence System (100 points) —
 built on, not duplicating, the existing architecture.
 
 Audit first (2026-11-04):
@@ -10,7 +10,7 @@ Audit first (2026-11-04):
   in this file, executed by the existing Victor/Sara/Carlo/Anna teams
   under their existing permissions.
 - Product data: data/products.sample.json is DEMO ONLY (unverified
-  placeholders). Growth scoring never treats a sample entry as a real
+  placeholders). Laith scoring never treats a sample entry as a real
   seller; a contact/product without a verified source is UNVERIFIED
   and can only be drafted about, never sent/published as real.
 
@@ -219,7 +219,7 @@ CAPTION_STYLES = {
     "entertaining": "Wait till you see this local gem: {product}! {cta}",
     "educational": "How {product} is made, by the makers near you. {cta}",
     "promotional": "Support your local: {product} is here. {cta}",
-    # Added by the Human Experience prompt (partial caption improvement):
+    # Added by the Riley prompt (partial caption improvement):
     # casual + emotional tones were missing; no other styles changed.
     "casual": "Just found this lovely local pick: {product}. {cta}",
     "emotional": "Made with love by people near you: {product}. {cta}",
