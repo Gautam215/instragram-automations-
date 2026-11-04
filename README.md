@@ -1,6 +1,6 @@
 # Nexus — "Close to people. Close to Growth."
 
-*Your Instagram, handled — with a human heart.*
+*Your Instagram, handled — .*
 
 Hi. I am going to tell you what Nexus is. I will use small sentences. I will use easy words. You do not need to know hard tech words to understand this.
 
