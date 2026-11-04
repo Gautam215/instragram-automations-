@@ -1,0 +1,5 @@
+name: "homecard-human-experience"
+title: "HomeCard Human Communication & Premium Experience"
+description: "Run HomeCard's Human Communication Intelligence, Premium Experience, Product Assistance, Feedback Intelligence, Learning, Self-Improving and Simulation Lab engines, using the existing engine in ~/workspace/homecard-ai/homecard/human_experience.py."
+category: "Work and knowledge"
+include_in_prompt: false
