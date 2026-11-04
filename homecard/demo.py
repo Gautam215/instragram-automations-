@@ -44,7 +44,7 @@ def main():
 
     print("\n== Carlo: normal + complaint conversations ==")
     m1 = carlo.handle_message(reg, audit, "demo_customer_1",
-        "Hi, I saw your page. Can you tell me more about the products available on HomeCard?")
+        "Hi, I saw your page. Can you tell me more about the products available on Nexus?")
     m2 = carlo.handle_message(reg, audit, "demo_customer_2",
         "I have a payment problem and want a refund, please help.")
     print(json.dumps({"m1_review": m1["review"], "m1_sent": bool(m1["sent"] and m1["sent"].get("sent")),

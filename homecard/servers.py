@@ -27,7 +27,7 @@ class _DashboardHandler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path == "/dashboard":
             return self._json(self.server.server_data())
-        body = b"<html><body><h1>HomeCard Live Dashboard</h1><p>Live data at <a href='/dashboard'>/dashboard</a> (JSON, refreshed from the supervisor on every request).</p></body></html>"
+        body = b"<html><body><h1>Nexus Live Dashboard</h1><p>Live data at <a href='/dashboard'>/dashboard</a> (JSON, refreshed from the supervisor on every request).</p></body></html>"
         self.send_response(200); self.send_header("Content-Type", "text/html"); self.send_header("Content-Length", str(len(body))); self.end_headers(); self.wfile.write(body)
 
 def serve_dashboard(controller, port: int = 0):
@@ -47,7 +47,7 @@ class _ApprovalHandler(BaseHTTPRequestHandler):
             pending = [{"id": r.id, "operation": r.operation, "proposer": r.proposer, "risk": r.risk, "status": r.status}
                        for r in self.server.gov.approvals.values() if r.status == "pending"]
             return self._json(pending)
-        body = b"<html><body><h1>HomeCard Human Approvals</h1><p>Pending approvals at <a href='/approvals'>/approvals</a>. POST /approve or /reject with JSON {request_id, approver}.</p></body></html>"
+        body = b"<html><body><h1>Nexus Human Approvals</h1><p>Pending approvals at <a href='/approvals'>/approvals</a>. POST /approve or /reject with JSON {request_id, approver}.</p></body></html>"
         self.send_response(200); self.send_header("Content-Type", "text/html"); self.send_header("Content-Length", str(len(body))); self.end_headers(); self.wfile.write(body)
     def do_POST(self):
         n = int(self.headers.get("Content-Length", 0)); data = json.loads(self.rfile.read(n) or b"{}")

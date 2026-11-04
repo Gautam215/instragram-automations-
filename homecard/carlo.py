@@ -37,18 +37,18 @@ def handle_message(reg, audit, customer: str, text_in: str, language: str = "Eng
     t.complete({"context_used": list((context or {}).keys())})
     # 5 Knowledge verification — demo KB has no real product prices, so none are stated
     t = task("Knowledge verification", "carlo.generate")
-    t.complete({"verified_facts": "HomeCard = local product discovery. No price/availability stated unless from verified seller data."})
+    t.complete({"verified_facts": "Nexus = local product discovery. No price/availability stated unless from verified seller data."})
     # 6 Generation
     t = task("Response generation", "carlo.generate")
     if intent == "product_info":
-        draft_text = ("Hey! Thanks for checking out HomeCard. We're building a space to discover "
+        draft_text = ("Hey! Thanks for checking out Nexus. We're building a space to discover "
                       "amazing products from local sellers and small businesses. Is there a particular "
                       "type of product you're looking for? I'd love to help you find something interesting!")
     elif intent == "complaint":
         draft_text = ("I'm really sorry you're facing this — thank you for telling us. "
                       "Let me pass this to our support team right away so a real person can look into it properly.")
     else:
-        draft_text = "Hey! Thanks for reaching out to HomeCard. How can I help you today?"
+        draft_text = "Hey! Thanks for reaching out to Nexus. How can I help you today?"
     draft = {"customer": customer, "text": draft_text, "language": language,
              "generated_by": "carlo.generate", "reviewed_by": "carlo.review"}
     t.complete({"draft": draft_text})

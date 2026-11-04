@@ -1,4 +1,4 @@
-"""HomeCard multi-agent core.
+"""Nexus multi-agent core.
 
 Safety rules hard-coded here, not just in prompts:
 - Nothing publishes without QC pass + manager approval.

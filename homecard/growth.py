@@ -126,8 +126,8 @@ class DMEngine:
         c = self.store.get(contact_id)
         if not c: raise GrowthError("Unknown contact; cannot draft.")
         templates = {
-            "professional": f"Hello {c['name']}, we loved your work in {c['industry']}. HomeCard helps local makers like you reach nearby customers — would you like to see how {product.get('name', 'our product')} could fit your audience?",
-            "friendly": f"Hi {c['name']}! Your {c['industry']} work caught our eye. HomeCard is all about discovering local makers — interested in a quick chat about {product.get('name', 'our product')}?",
+            "professional": f"Hello {c['name']}, we loved your work in {c['industry']}. Nexus helps local makers like you reach nearby customers — would you like to see how {product.get('name', 'our product')} could fit your audience?",
+            "friendly": f"Hi {c['name']}! Your {c['industry']} work caught our eye. Nexus is all about discovering local makers — interested in a quick chat about {product.get('name', 'our product')}?",
         }
         text = templates.get(style, templates["professional"])
         return {"contact": contact_id, "campaign": campaign_id, "text": text, "style": style, "needs_approval": True}

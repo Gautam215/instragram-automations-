@@ -1,7 +1,7 @@
 """Module 1 — Victor: daily social workflow, steps 1-12 from the spec."""
 from .core import TaskStatus, Approval, ContentAsset, QualityControl, PublishingGate
 
-BRAND = "Discover Your Local. Support Your Local."
+BRAND = '"Close to people. Close to Growth."'
 
 def run_daily(reg, audit, products: list[dict]) -> dict:
     """products: ONLY verified entries (each with source). Unverified ones are
@@ -35,10 +35,10 @@ def run_daily(reg, audit, products: list[dict]) -> dict:
         tr = task(f"Reel concept {i}", "victor.reels"); tr.complete({"concept": p["name"]})
         tc = task(f"Caption + hashtags {i}", "victor.caption")
         caption = f"{p['name']} — made locally, with a story behind it. {BRAND} Tell us: would you try this?"
-        hashtags = ["#HomeCard", "#SupportLocal", "#LocalProducts", "#DiscoverYourLocal"]
+        hashtags = ["#Nexus", "#SupportLocal", "#LocalProducts", "#DiscoverYourLocal"]
         tc.complete({"caption": caption, "hashtags": hashtags})
         td = task(f"Design brief {i}", "victor.design")
-        td.complete({"brief": f"Warm, premium, product-first. Hero shot of {p['name']}, clean type, HomeCard colours."})
+        td.complete({"brief": f"Warm, premium, product-first. Hero shot of {p['name']}, clean type, Nexus colours."})
         assets.append(ContentAsset(id=f"reel-{i}", kind="Reel", title=p["name"],
             script=f"Hook (0-3s): You have probably never seen this made this way. "
                    f"Story: meet the maker behind {p['name']} from {p.get('region','a local maker')}. "

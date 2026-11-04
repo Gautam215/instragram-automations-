@@ -66,7 +66,7 @@ def resolve_conflict(reg, audit, topic: str, options: list[dict], objections: li
     t = task("Step 7 — Independent decision review", "sara.review")
     review_ok = decision["status"].startswith("consensus")
     review = {"approved": review_ok,
-              "note": "Decision follows HomeCard policy and all veto objections resolved." if review_ok
+              "note": "Decision follows Nexus policy and all veto objections resolved." if review_ok
                       else "Returned: veto objection must be addressed or escalated to human admin."}
     t.complete(review)
 

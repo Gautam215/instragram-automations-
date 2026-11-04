@@ -1,5 +1,5 @@
 """Skill-usage test: follows ~/workspace/custom-skills/homecard-human-experience/SKILL.md
-step by step on a realistic HomeCard scenario, using only the engine the
+step by step on a realistic Nexus scenario, using only the engine the
 skill points to. Run: .venv/bin/python homecard/test_skill_human_experience.py
 No real post/DM is sent at any step."""
 from __future__ import annotations

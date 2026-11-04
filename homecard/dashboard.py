@@ -18,8 +18,8 @@ def render():
         f"<tr><td>{html.escape(t['test'])}</td><td>{t['passed']}</td><td>{html.escape(str(t['actual']))}</td>"
         f"<td>{t['task_loss']}</td><td>{t['duplicate_execution']}</td><td>{t['data_integrity']}</td></tr>"
         for t in bundle["tests"])
-    page = f"""<!doctype html><html><head><meta charset=utf-8><title>HomeCard Operational Dashboard — Anna</title></head>
-<body><h1>HomeCard Operational Dashboard (Anna, Module 4)</h1>
+    page = f"""<!doctype html><html><head><meta charset=utf-8><title>Nexus Operational Dashboard — Anna</title></head>
+<body><h1>Nexus Operational Dashboard (Anna, Module 4)</h1>
 <p>Generated from actual test/controller state in supervisor_bundle.json. Filters: use your browser find, or filter the test table by status below.</p>
 <label>Test passed filter: <select onchange="document.querySelectorAll('#tests tr').forEach(r=>{{r.style.display=(this.value==='all'||r.cells[1].textContent===this.value)?'':'none'}})"><option value=all>all</option><option value=True>True</option><option value=False>False</option></select></label>
 <h2>Counts</h2><table border=1><tr><th>Metric</th><th>Value</th></tr>
@@ -38,7 +38,7 @@ def render():
     rows = "".join(
         f"<tr><td>{html.escape(k)}</td><td>{v['classification']}</td><td>{v['severity']}</td><td>{html.escape(v['reason'][:120])}</td></tr>"
         for k, v in audit["results"].items())
-    page2 = f"""<!doctype html><html><head><meta charset=utf-8><title>HomeCard Supreme Audit Dashboard — Home Ministry</title></head>
+    page2 = f"""<!doctype html><html><head><meta charset=utf-8><title>Nexus Supreme Audit Dashboard — Home Ministry</title></head>
 <body><h1>Supreme Audit Dashboard (Home Ministry, Module 5)</h1>
 <p>Independent of Module 4: separate controller, separate SQLite DB, hash-chained audit log. Coverage {audit['coverage_pct']}% of registered agents in the ministry controller.</p>
 <h2>By classification</h2><table border=1>{_rows(audit, 'by_classification')}</table>
